@@ -85,7 +85,12 @@ ngspice 模擬/astable.cir
 
 ## 我負責的部分
 
-手寫 Arduino 程式、蝕刻電路板、焊接。
+- PCB 佈線（Fritzing）
+- 蝕刻電路板、焊接
+- 示波器量測
+- 手寫 Arduino 程式（原始檔沒有留存）
+
+電路設計不是我做的。
 
 ## 電路
 
