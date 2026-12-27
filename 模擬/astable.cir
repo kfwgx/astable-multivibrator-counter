@@ -1,0 +1,26 @@
+* Astable multivibrator - simulation with the values used in the report's calculation
+* R1 = 330 ohm and R16 = 1k are read from the colour bands of the finished board.
+* The transistor and LED are generic models; the real part numbers are unknown.
+* RPOT = 1 ohm : shortest period.  Change to 100k for the longest period.
+.param RPOT=1
+VCC vcc 0 DC 5
+* Left branch: LED indicator and Q1 (its collector goes to Arduino D9)
+R1  vcc led_a 330
+D1  led_a c1 LEDRED
+Q1  c1 b1 0 NPNGEN
+* Right branch
+R4  vcc c2 1k
+Q2  c2 b2 0 NPNGEN
+* Timing 1: C2 discharges through R3, Q1 is off
+R3  vcc b1 47k
+C2  c2 b1 10u
+* Timing 2: C3 discharges through R16 + R15 (potentiometer), Q2 is off
+R16 vcc pot 1k
+R15 pot b2 {RPOT}
+C3  c1 b2 47u
+.model NPNGEN NPN(IS=1e-14 BF=200 RB=10 VAF=100 CJE=10p CJC=5p TF=0.4n)
+.model LEDRED D(IS=1e-18 N=2 RS=3)
+.ic v(c1)=0.1 v(b1)=0.7 v(c2)=4.5 v(b2)=-2
+.options method=gear
+.tran 0.1m 12 0 0.1m uic
+.end
